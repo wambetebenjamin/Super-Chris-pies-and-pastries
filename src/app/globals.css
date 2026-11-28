@@ -620,7 +620,7 @@ textarea:focus-visible {
   .photo-label-card-actions { display: grid; }
 }
 
-/* Remove full-section dark veils. Keep text readable with local text shadows only. */
+/* Keep scroll content unobstructed: no section veils or fixed-background parallax. */
 .banner.static-banner::before,
 .page-hero::before,
 .special-menu::before,
@@ -629,6 +629,12 @@ textarea:focus-visible {
   content: none !important;
   display: none !important;
   background: transparent !important;
+}
+.banner.static-banner,
+.special-menu,
+.team-main,
+.parallax {
+  background-attachment: scroll !important;
 }
 .page-hero h1,
 .page-hero p,

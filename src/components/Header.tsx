@@ -19,15 +19,7 @@ const navItems = [
 export function Header() {
   const pathname = usePathname();
   const { locale, setLocale, t } = useLocale();
-  const [fixed, setFixed] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setFixed(window.scrollY > 50);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -35,7 +27,7 @@ export function Header() {
 
   return (
     <div id="site-header">
-      <header id="header" className={`header-block-top${fixed ? " fixed-menu" : ""}`}>
+      <header id="header" className="header-block-top">
         <div className="container">
           <div className="row">
             <div className="main-menu">
