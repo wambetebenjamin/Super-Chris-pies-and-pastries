@@ -10,7 +10,6 @@ export default function MenuPage() {
   const { locale } = useLocale();
   const isSw = locale === "sw";
   const [sharedLabels, setSharedLabels] = useState<Record<string, string>>({});
-  const [hasSharedLabels, setHasSharedLabels] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -19,7 +18,6 @@ export default function MenuPage() {
       .then((data: { labels?: Record<string, string> } | null) => {
         if (!active || !data?.labels) return;
         setSharedLabels(data.labels);
-        setHasSharedLabels(Object.keys(data.labels).length > 0);
       })
       .catch(() => undefined);
     return () => { active = false; };
@@ -71,7 +69,7 @@ export default function MenuPage() {
                 <h3 className="block-title" style={{ fontSize: 40, marginBottom: 24 }}>{isSw ? cat.sw : cat.en}</h3>
                 <div className="row">
                   {catItems.map((item) => {
-                    const itemImage = hasSharedLabels ? sharedImageByName[item.name] : item.image;
+                    const itemImage = sharedImageByName[item.name] || item.image;
                     return (
                     <div key={item.name} className="col-lg-4 col-md-6 col-sm-12 col-xs-12" style={{ marginBottom: 24 }}>
                       <div className="sc-card">

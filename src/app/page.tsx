@@ -26,31 +26,31 @@ const specials = [
     titleSw: "Blueberry Danish",
     desc: "See this item in our menu and message us to check availability and pricing.",
     descSw: "Tazama bidhaa hii kwenye menyu na ututumie ujumbe kuuliza upatikanaji na bei.",
-    image: "/images/repo/repo-34.jpg",
+    image: "/images/repo/repo-48.jpg",
   },
   {
     title: "Classic Cinnamon Roll",
     titleSw: "Classic Cinnamon Roll",
     desc: "See this item in our menu and message us to check availability and pricing.",
     descSw: "Tazama bidhaa hii kwenye menyu na ututumie ujumbe kuuliza upatikanaji na bei.",
-    image: "/images/repo/repo-45.jpg",
+    image: "/images/repo/repo-46.jpg",
   },
 ];
 
 const heroSlides = [
   "/images/repo/repo-08.jpg",
   "/images/repo/repo-26.jpg",
-  "/images/repo/repo-34.jpg",
-  "/images/repo/repo-45.jpg",
+  "/images/repo/repo-48.jpg",
+  "/images/repo/repo-46.jpg",
 ];
 
 const galleryPreview = [
-  "/images/repo/repo-05.jpg",
-  "/images/repo/repo-08.jpg",
-  "/images/repo/repo-12.jpg",
-  "/images/repo/repo-18.jpg",
-  "/images/repo/repo-22.jpg",
-  "/images/repo/repo-30.jpg",
+  { src: "/images/repo/repo-05.jpg", name: "Pumpkin Pie" },
+  { src: "/images/repo/repo-08.jpg", name: "Minced Beef Pie" },
+  { src: "/images/repo/repo-12.jpg", name: "Peach Danish" },
+  { src: "/images/repo/repo-18.jpg", name: "Chocolate Fingers - NEW" },
+  { src: "/images/repo/repo-22.jpg", name: "Lemon Cinnamon Roll" },
+  { src: "/images/repo/repo-30.jpg", name: "Strawberry Stars" },
 ];
 
 export default function HomePage() {
@@ -165,8 +165,8 @@ export default function HomePage() {
             <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12">
               <div className="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
                 <div className="about-images">
-                  <Image className="about-main" src="/images/repo/repo-06.jpg" alt="Fresh pies and pastries from SUPER Chris Pies and Pastries" width={500} height={500} style={{ width: "100%", height: "auto" }} />
-                  <Image className="about-inset" src="/images/repo/repo-03.jpg" alt="Close up of a freshly baked pastry" width={200} height={200} />
+                  <Image className="about-main" src="/images/repo/repo-06.jpg" alt="Apple Danish" width={500} height={500} style={{ width: "100%", height: "auto" }} />
+                  <Image className="about-inset" src="/images/repo/repo-03.jpg" alt="Tart Dough" width={200} height={200} />
                 </div>
               </div>
             </div>
@@ -285,9 +285,9 @@ export default function HomePage() {
                 <p className="title-caption text-center" style={{ color: "#666" }}>{t("home.galleryCaption")}</p>
               </div>
               <div className="gallery-grid" style={{ marginTop: 24 }}>
-                {galleryPreview.map((src, i) => (
-                  <div key={src} className="gallery-item">
-                    <Image src={src} alt={`SUPER Chris Pies and Pastries baked goods photo ${i + 1}`} width={800} height={600} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                {galleryPreview.map((img) => (
+                  <div key={img.src} className="gallery-item">
+                    <Image src={img.src} alt={img.name} width={800} height={600} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   </div>
                 ))}
               </div>
