@@ -5,58 +5,77 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
 import { siteConfig, whatsappUrl } from "@/lib/site";
+import { AddToCartButton } from "@/components/AddToCartButton";
 
 const specials = [
   {
-    title: "Fresh Meat Pies",
-    titleSw: "Pai za Nyama Safi",
-    desc: "Golden crust, savoury filling, and that homemade taste that goes perfectly with chai.",
-    descSw: "Ukoko wa dhahabu, kujazwa kitamu, na ladha ya nyumbani inayofaa sana na chai.",
-    image: "/images/repo/repo-10.jpg",
+    title: "Minced Beef Pie",
+    titleSw: "Minced Beef Pie",
+    desc: "See this item in our menu and message us to check availability and pricing.",
+    descSw: "Tazama bidhaa hii kwenye menyu na ututumie ujumbe kuuliza upatikanaji na bei.",
+    image: "/images/repo/repo-08.jpg",
   },
   {
-    title: "Flaky Pastries",
-    titleSw: "Vitafunwa Vitamu",
-    desc: "Light, buttery layers baked fresh for breakfast, tea time, or a sweet treat any day.",
-    descSw: "Tabaka nyepesi na laini zilizookwa fresh kwa kifungua kinywa au chai.",
-    image: "/images/repo/repo-15.jpg",
+    title: "Classic Butter Croissant",
+    titleSw: "Classic Butter Croissant",
+    desc: "See this item in our menu and message us to check availability and pricing.",
+    descSw: "Tazama bidhaa hii kwenye menyu na ututumie ujumbe kuuliza upatikanaji na bei.",
+    image: "/images/repo/repo-26.jpg",
   },
   {
-    title: "Custom Celebration Cakes",
-    titleSw: "Keki Maalum za Sherehe",
-    desc: "Beautiful cakes made to order for birthdays, weddings, and every special moment.",
-    descSw: "Keki nzuri zilizotengenezwa kwa oda kwa siku za kuzaliwa, harusi, na sherehe.",
-    image: "/images/repo/repo-20.jpg",
+    title: "Blueberry Danish",
+    titleSw: "Blueberry Danish",
+    desc: "See this item in our menu and message us to check availability and pricing.",
+    descSw: "Tazama bidhaa hii kwenye menyu na ututumie ujumbe kuuliza upatikanaji na bei.",
+    image: "/images/repo/repo-48.jpg",
   },
   {
-    title: "Savoury Bites",
-    titleSw: "Vitafunwa vya Chumvi",
-    desc: "Tasty snacks and savoury pastries, perfect for events, meetings, and family gatherings.",
-    descSw: "Vitafunwa vitamu vinavyofaa kwa matukio, mikutano, na familia.",
-    image: "/images/repo/repo-25.jpg",
+    title: "Classic Cinnamon Roll",
+    titleSw: "Classic Cinnamon Roll",
+    desc: "See this item in our menu and message us to check availability and pricing.",
+    descSw: "Tazama bidhaa hii kwenye menyu na ututumie ujumbe kuuliza upatikanaji na bei.",
+    image: "/images/repo/repo-46.jpg",
   },
 ];
 
 const heroSlides = [
-  "/images/repo/repo-10.jpg",
-  "/images/repo/repo-15.jpg",
-  "/images/repo/repo-20.jpg",
-  "/images/repo/repo-25.jpg",
+  "/images/repo/repo-08.jpg",
+  "/images/repo/repo-26.jpg",
+  "/images/repo/repo-48.jpg",
+  "/images/repo/repo-46.jpg",
 ];
 
 const galleryPreview = [
-  "/images/repo/repo-05.jpg",
-  "/images/repo/repo-08.jpg",
-  "/images/repo/repo-12.jpg",
-  "/images/repo/repo-18.jpg",
-  "/images/repo/repo-22.jpg",
-  "/images/repo/repo-30.jpg",
+  { src: "/images/repo/repo-05.jpg", name: "Pumpkin Pie" },
+  { src: "/images/repo/repo-08.jpg", name: "Minced Beef Pie" },
+  { src: "/images/repo/repo-12.jpg", name: "Peach Danish" },
+  { src: "/images/repo/repo-18.jpg", name: "Chocolate Fingers - NEW" },
+  { src: "/images/repo/repo-22.jpg", name: "Lemon Cinnamon Roll" },
+  { src: "/images/repo/repo-30.jpg", name: "Strawberry Stars" },
 ];
 
 export default function HomePage() {
   const { locale, t } = useLocale();
   const isSw = locale === "sw";
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [sharedImageByName, setSharedImageByName] = useState<Record<string, string>>({});
+  const displayedHeroSlides = specials.map((item, index) => sharedImageByName[item.title] || heroSlides[index]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/photo-labels", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data: { labels?: Record<string, string> } | null) => {
+        if (!active || !data?.labels) return;
+        const byName: Record<string, string> = {};
+        Object.entries(data.labels).forEach(([filename, label]) => {
+          if (label && label !== "__skip__") byName[label] = `/images/repo/${filename}`;
+        });
+        setSharedImageByName(byName);
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,7 +96,7 @@ export default function HomePage() {
         aria-label={isSw ? "SUPER Chris Bakery" : "SUPER Chris Pies and Pastries"}
       >
         <div className="home-hero-slides" aria-hidden="true">
-          {heroSlides.map((image, index) => (
+          {displayedHeroSlides.map((image, index) => (
             <div
               key={image}
               className={`home-hero-slide${index === activeHeroSlide ? " is-active" : ""}`}
@@ -98,21 +117,26 @@ export default function HomePage() {
                   </h1>
                   <h2>{t("home.heroSubtitle")}</h2>
                   <p>{t("home.heroBody")}</p>
-                  <div className="book-btn" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+                  <div className="hero-actions">
                     <a
                       href={whatsappUrl("Hi SUPER Chris Pies and Pastries, I would like to place an order. Please help me with your menu and availability.")}
-                      className="table-btn hvr-underline-from-center"
+                      className="hero-action hero-action-primary"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
+                      <i className="fa fa-whatsapp" aria-hidden="true"></i>
                       {t("common.orderNow")}
+                      <i className="fa fa-arrow-right hero-action-arrow" aria-hidden="true"></i>
                     </a>
-                    <Link href="/classes" className="table-btn hvr-underline-from-center" style={{ background: "transparent" }}>
+                    <Link href="/classes" className="hero-action hero-action-secondary">
+                      <i className="fa fa-graduation-cap" aria-hidden="true"></i>
                       {t("common.bookClass")}
+                      <i className="fa fa-arrow-right hero-action-arrow" aria-hidden="true"></i>
                     </Link>
                   </div>
-                  <a href="#about" aria-label="Scroll to about section">
-                    <div className="mouse"></div>
+                  <a className="scroll-cue" href="#about" aria-label="Explore the bakery story below">
+                    <span className="scroll-cue-icon"><i className="fa fa-angle-down" aria-hidden="true"></i></span>
+                    <span>{isSw ? "Gundua zaidi" : "Explore the bakery"}</span>
                   </a>
                 </div>
               </div>
@@ -147,8 +171,8 @@ export default function HomePage() {
             <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12">
               <div className="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
                 <div className="about-images">
-                  <Image className="about-main" src="/images/repo/repo-06.jpg" alt="Fresh pies and pastries from SUPER Chris Pies and Pastries" width={500} height={500} style={{ width: "100%", height: "auto" }} />
-                  <Image className="about-inset" src="/images/repo/repo-03.jpg" alt="Close up of a freshly baked pastry" width={200} height={200} />
+                  <Image className="about-main" src="/images/repo/repo-06.jpg" alt="Apple Danish" width={500} height={500} style={{ width: "100%", height: "auto" }} />
+                  <Image className="about-inset" src="/images/repo/repo-18.jpg" alt="Chocolate Fingers - NEW" width={200} height={200} />
                 </div>
               </div>
             </div>
@@ -156,41 +180,39 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="special-menu pad-top-100 parallax" style={{ backgroundImage: "url(/images/repo/repo-30.jpg)" }}>
+      <section id="special-menu" className="special-menu">
         <div className="container">
-          <div className="row">
-            <div className="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-              <div className="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
-                <h2 className="block-title color-white text-center">{t("home.specialTitle")}</h2>
-                <h5 className="title-caption text-center">{t("home.specialCaption")}</h5>
-              </div>
-              <div className="special-box">
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
-                  {specials.map((item) => (
-                    <div key={item.title} className="item item-type-zoom" style={{ margin: 0 }}>
-                      <div className="item-hover" style={{ position: "absolute" }}>
-                        <div className="item-info">
-                          <div className="headline">
-                            {isSw ? item.titleSw : item.title}
-                            <div className="line"></div>
-                            <div className="dit-line">{isSw ? item.descSw : item.desc}</div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="item-img">
-                        <Image src={item.image} alt={isSw ? item.titleSw : item.title} width={600} height={450} style={{ width: "100%", height: 320, objectFit: "cover" }} />
-                      </div>
-                    </div>
-                  ))}
+          <header className="section-heading">
+            <span className="section-eyebrow">{isSw ? "Zilizopendwa" : "Made fresh in Nairobi"}</span>
+            <h2 className="block-title">{t("home.specialTitle")}</h2>
+            <p className="section-lead">{t("home.specialCaption")}</p>
+          </header>
+          <div className="specials-grid">
+            {specials.map((item) => (
+              <article key={item.title} className="signature-card">
+                <div className="signature-card-image">
+                  <Image
+                    src={sharedImageByName[item.title] || item.image}
+                    alt={isSw ? item.titleSw : item.title}
+                    width={600}
+                    height={450}
+                  />
+                  <span className="signature-card-tag">{isSw ? "Chaguo la bakery" : "Bakery favourite"}</span>
                 </div>
-              </div>
-              <div style={{ textAlign: "center", marginTop: 10 }}>
-                <Link href="/menu" className="btn-primary-sc white-hover">{t("common.viewMenu")}</Link>
-              </div>
-            </div>
+                <div className="signature-card-content">
+                  <h3>{isSw ? item.titleSw : item.title}</h3>
+                  <AddToCartButton name={item.title} />
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="section-footer-action">
+            <Link href="/menu" className="btn-primary-sc">
+              {t("common.viewMenu")} <i className="fa fa-arrow-right" aria-hidden="true"></i>
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
 
       <div className="about-main pad-top-100 pad-bottom-100">
         <div className="container">
@@ -233,30 +255,31 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="team-main pad-top-100 pad-bottom-100 parallax" style={{ backgroundImage: "url(/images/repo/repo-35.jpg)" }}>
+      <section className="team-main parallax" style={{ backgroundImage: "url(/images/repo/repo-35.jpg)" }}>
         <div className="container">
-          <div className="row">
-            <div className="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-              <div className="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
-                <h2 className="block-title text-center">{t("home.classesTeaserTitle")}</h2>
-                <p className="title-caption text-center">{t("home.classesTeaserBody")}</p>
-                <div style={{ textAlign: "center", display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-                  <Link href="/classes" className="btn-primary-sc white-hover">{t("common.viewClasses")}</Link>
-                  <a
-                    href={whatsappUrl("Hi SUPER Chris Pies and Pastries, I would like to book a baking class. Please share the schedule and availability.")}
-                    className="btn-outline-sc"
-                    style={{ color: "#fff", borderColor: "#fff" }}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t("common.reserveOnWhatsApp")}
-                  </a>
-                </div>
-              </div>
+          <div className="classes-cta-card">
+            <span className="section-eyebrow">{isSw ? "Jifunze kwa vitendo" : "Learn by doing"}</span>
+            <h2 className="block-title">{t("home.classesTeaserTitle")}</h2>
+            <p>{t("home.classesTeaserBody")}</p>
+            <div className="classes-cta-actions">
+              <Link href="/classes" className="btn-primary-sc">
+                <i className="fa fa-graduation-cap" aria-hidden="true"></i>
+                {t("common.viewClasses")}
+                <i className="fa fa-arrow-right" aria-hidden="true"></i>
+              </Link>
+              <a
+                href={whatsappUrl("Hi SUPER Chris Pies and Pastries, I would like to book a baking class. Please share the schedule and availability.")}
+                className="btn-outline-sc"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fa fa-whatsapp" aria-hidden="true"></i>
+                {t("common.reserveOnWhatsApp")}
+              </a>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       <div className="gallery-main pad-top-100 pad-bottom-100">
         <div className="container">
@@ -267,9 +290,9 @@ export default function HomePage() {
                 <p className="title-caption text-center" style={{ color: "#666" }}>{t("home.galleryCaption")}</p>
               </div>
               <div className="gallery-grid" style={{ marginTop: 24 }}>
-                {galleryPreview.map((src, i) => (
-                  <div key={src} className="gallery-item">
-                    <Image src={src} alt={`SUPER Chris Pies and Pastries baked goods photo ${i + 1}`} width={800} height={600} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                {galleryPreview.map((img) => (
+                  <div key={img.src} className="gallery-item">
+                    <Image src={img.src} alt={img.name} width={800} height={600} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   </div>
                 ))}
               </div>

@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LocaleProvider } from "@/lib/i18n";
+import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
-import { VoiceTour } from "@/components/VoiceTour";
-import { CookieBanner } from "@/components/CookieBanner";
 import { LenisProvider } from "@/components/LenisProvider";
 import { siteConfig } from "@/lib/site";
 import { Providers } from "@/components/Providers";
@@ -47,14 +46,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Providers>
           <LocaleProvider>
-            <LenisProvider>
-              <Header />
-              <main id="main-content">{children}</main>
-              <Footer />
-              <FloatingWhatsApp />
-              <VoiceTour />
-              <CookieBanner />
-            </LenisProvider>
+            <CartProvider>
+              <LenisProvider>
+                <Header />
+                <main id="main-content">{children}</main>
+                <Footer />
+                <FloatingWhatsApp />
+              </LenisProvider>
+            </CartProvider>
           </LocaleProvider>
         </Providers>
       </body>

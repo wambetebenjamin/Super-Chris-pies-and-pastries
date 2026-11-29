@@ -1,6 +1,6 @@
 "use client";
 
-import { siteConfig, whatsappUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 import { useLocale } from "@/lib/i18n";
 
 export function FloatingWhatsApp() {

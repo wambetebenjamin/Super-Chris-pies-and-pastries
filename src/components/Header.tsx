@@ -4,38 +4,34 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
+import { useCart } from "@/lib/cart";
 
 const navItems = [
-  { href: "/", key: "nav.home" },
-  { href: "/menu", key: "nav.menu" },
-  { href: "/custom", key: "nav.custom" },
-  { href: "/classes", key: "nav.classes" },
-  { href: "/about", key: "nav.about" },
-  { href: "/gallery", key: "nav.gallery" },
-  { href: "/order", key: "nav.order" },
-  { href: "/contact", key: "nav.contact" },
+  { href: "/", key: "nav.home", icon: "fa-home" },
+  { href: "/menu", key: "nav.menu", icon: "fa-cutlery" },
+  { href: "/custom", key: "nav.custom", icon: "fa-birthday-cake" },
+  { href: "/classes", key: "nav.classes", icon: "fa-graduation-cap" },
+  { href: "/about", key: "nav.about", icon: "fa-info-circle" },
+  { href: "/gallery", key: "nav.gallery", icon: "fa-picture-o" },
+  { href: "/order", key: "nav.order", icon: "fa-shopping-cart" },
+  { href: "/contact", key: "nav.contact", icon: "fa-envelope" },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const { locale, setLocale, t } = useLocale();
-  const [fixed, setFixed] = useState(false);
+  const { count } = useCart();
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setFixed(window.scrollY > 50);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
+  if (pathname !== "/") return null;
+
   return (
     <div id="site-header">
-      <header id="header" className={`header-block-top${fixed ? " fixed-menu" : ""}`}>
+      <header id="header" className={`header-block-top${pathname === "/" ? " home-header" : ""}`}>
         <div className="container">
           <div className="row">
             <div className="main-menu">
@@ -70,11 +66,17 @@ export function Header() {
                       return (
                         <li key={item.href} className={active ? "active" : undefined}>
                           <Link href={item.href} onClick={() => setOpen(false)}>
-                            {t(item.key)}
+                            <i className={`fa ${item.icon}`} aria-hidden="true"></i>
+                            <span>{t(item.key)}</span>
                           </Link>
                         </li>
                       );
                     })}
+                    <li>
+                      <Link href="/cart" className="header-cart-link" onClick={() => setOpen(false)} aria-label={`Cart, ${count} items`}>
+                        <i className="fa fa-shopping-basket" aria-hidden="true"></i><span>Cart</span><b>{count}</b>
+                      </Link>
+                    </li>
                     <li>
                       <div className="lang-switch" aria-label="Language switcher">
                         <button

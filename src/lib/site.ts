@@ -13,15 +13,6 @@ export const siteConfig = {
   locales: ["en", "sw"] as const,
   defaultLocale: "en" as const,
   cookieConsentKey: "super-chris-pies-cookie-consent",
-  driveMenuUrl:
-    process.env.NEXT_PUBLIC_DRIVE_MENU_URL ||
-    "https://drive.google.com/drive/folders/your-menu-folder",
-  driveClassesUrl:
-    process.env.NEXT_PUBLIC_DRIVE_CLASSES_URL ||
-    "https://drive.google.com/drive/folders/your-classes-folder",
-  driveGalleryUrl:
-    process.env.NEXT_PUBLIC_DRIVE_GALLERY_URL ||
-    "https://drive.google.com/drive/folders/your-gallery-folder",
 };
 
 export const whatsappUrl = (message: string) => {

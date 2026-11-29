@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { siteConfig, whatsappUrl } from "@/lib/site";
 
@@ -75,10 +76,10 @@ export default function ClassesPage() {
                   : "Our classes are hands-on and perfect for beginners or anyone looking to sharpen their baking skills. We confirm availability on WhatsApp."}
               </p>
               <div style={{ textAlign: "center", marginBottom: 30 }}>
-                <a href={siteConfig.driveClassesUrl} className="btn-outline-sc" target="_blank" rel="noopener noreferrer">
+                <Link href="/contact" className="btn-outline-sc">
                   <i className="fa fa-calendar" aria-hidden="true" style={{ marginRight: 8 }}></i>
-                  {isSw ? "Tazama ratiba ya mafunzo kwenye Google Drive" : "View class schedule on Google Drive"}
-                </a>
+                  {isSw ? "Uliza kuhusu ratiba ya darasa" : "Ask about upcoming classes"}
+                </Link>
               </div>
             </div>
           </div>
