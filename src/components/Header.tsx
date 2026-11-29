@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
+import { useCart } from "@/lib/cart";
 
 const navItems = [
   { href: "/", key: "nav.home", icon: "fa-home" },
@@ -19,11 +20,14 @@ const navItems = [
 export function Header() {
   const pathname = usePathname();
   const { locale, setLocale, t } = useLocale();
+  const { count } = useCart();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  if (pathname !== "/") return null;
 
   return (
     <div id="site-header">
@@ -68,6 +72,11 @@ export function Header() {
                         </li>
                       );
                     })}
+                    <li>
+                      <Link href="/cart" className="header-cart-link" onClick={() => setOpen(false)} aria-label={`Cart, ${count} items`}>
+                        <i className="fa fa-shopping-basket" aria-hidden="true"></i><span>Cart</span><b>{count}</b>
+                      </Link>
+                    </li>
                     <li>
                       <div className="lang-switch" aria-label="Language switcher">
                         <button

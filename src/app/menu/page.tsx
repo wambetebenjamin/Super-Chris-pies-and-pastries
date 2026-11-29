@@ -3,11 +3,15 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
-import { siteConfig, whatsappUrl } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import { categories, items } from "@/lib/products";
+import { AddToCartButton } from "@/components/AddToCartButton";
+import Link from "next/link";
+import { useCart } from "@/lib/cart";
 
 export default function MenuPage() {
   const { locale } = useLocale();
+  const { count } = useCart();
   const isSw = locale === "sw";
   const [sharedLabels, setSharedLabels] = useState<Record<string, string>>({});
 
@@ -36,8 +40,8 @@ export default function MenuPage() {
           <h1>{isSw ? "Menyu Yetu" : "Our Menu"}</h1>
           <p>
             {isSw
-              ? "Pai safi, vitafunwa, keki, na zaidi. Chagua unachopenda na uagize kupitia WhatsApp."
-              : "Fresh pies, pastries, cakes, and more. Choose your favourite and order directly on WhatsApp."}
+              ? "Pai safi, vitafunwa, keki, na zaidi. Chagua unachopenda na uongeze kwenye kikapu chako."
+              : "Fresh pies, pastries, cakes, and more. Choose your favourites and add them to your cart."}
           </p>
         </div>
       </div>
@@ -49,10 +53,11 @@ export default function MenuPage() {
               <h2 className="block-title text-center">{isSw ? "Kila Kitu Kimeokwa kwa Upendo" : "Baked with Love"}</h2>
               <p className="section-lead">
                 {isSw
-                  ? "Bidhaa zote 50 zimeorodheshwa moja moja. Tunathibitisha upatikanaji na bei kupitia WhatsApp."
-                  : "All 50 items are listed individually. We confirm availability and pricing on WhatsApp."}
+                  ? "Bidhaa zote 50 zimeorodheshwa moja moja. Bei na upatikanaji huthibitishwa kabla ya oda kukamilika."
+                  : "All 50 items are listed individually. We confirm availability and pricing before your order is final."}
               </p>
-              <div style={{ textAlign: "center", marginBottom: 30 }}>
+              <div style={{ textAlign: "center", marginBottom: 30, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
+                <Link href="/cart" className="btn-primary-sc"><i className="fa fa-shopping-basket" aria-hidden="true" style={{ marginRight: 8 }} />{isSw ? `Kikapu (${count})` : `View cart (${count})`}</Link>
                 <a href={siteConfig.driveMenuUrl} className="btn-outline-sc" target="_blank" rel="noopener noreferrer">
                   <i className="fa fa-file-pdf-o" aria-hidden="true" style={{ marginRight: 8 }}></i>
                   {isSw ? "Tazama menyu kamili kwenye Google Drive" : "View full menu on Google Drive"}
@@ -74,21 +79,13 @@ export default function MenuPage() {
                     <div key={item.name} className="col-lg-4 col-md-6 col-sm-12 col-xs-12" style={{ marginBottom: 24 }}>
                       <div className="sc-card">
                         {itemImage ? (
-                          <Image src={itemImage} alt={item.name} width={800} height={600} style={{ width: "100%", height: 240, objectFit: "cover" }} />
+                          <Image src={itemImage} alt={item.name} width={800} height={600} style={{ width: "100%", height: 300, objectFit: "cover" }} />
                         ) : null}
                         <div className="sc-card-body">
                           <h3>{item.name}</h3>
                           <p>{isSw ? "Tuulize kuhusu upatikanaji na bei." : "Ask us about availability and pricing."}</p>
                           <div className="price-band">{isSw ? "Uliza bei" : "Ask for price"}</div>
-                          <a
-                            href={whatsappUrl(`Hi SUPER Chris Pies and Pastries, I would like to order: ${item.name}. Please confirm availability and price.`)}
-                            className="btn-primary-sc"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            style={{ width: "100%" }}
-                          >
-                            {isSw ? "Agiza kupitia WhatsApp" : "Order on WhatsApp"}
-                          </a>
+                          <AddToCartButton name={item.name} />
                         </div>
                       </div>
                     </div>

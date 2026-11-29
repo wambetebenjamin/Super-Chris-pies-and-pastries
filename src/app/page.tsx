@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
 import { siteConfig, whatsappUrl } from "@/lib/site";
+import { AddToCartButton } from "@/components/AddToCartButton";
 
 const specials = [
   {
@@ -196,20 +197,11 @@ export default function HomePage() {
                     width={600}
                     height={450}
                   />
-                  <span className="signature-card-tag"><i className="fa fa-star" aria-hidden="true"></i> {isSw ? "Chaguo maalum" : "Signature pick"}</span>
+                  <span className="signature-card-tag">{isSw ? "Chaguo la bakery" : "Bakery favourite"}</span>
                 </div>
                 <div className="signature-card-content">
                   <h3>{isSw ? item.titleSw : item.title}</h3>
-                  <a
-                    className="signature-card-link"
-                    href={whatsappUrl(`Hi SUPER Chris Pies and Pastries, please confirm availability and price for ${item.title}.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <i className="fa fa-whatsapp" aria-hidden="true"></i>
-                    {isSw ? "Uliza kuhusu bidhaa hii" : "Ask about this treat"}
-                    <i className="fa fa-arrow-right" aria-hidden="true"></i>
-                  </a>
+                  <AddToCartButton name={item.title} compact />
                 </div>
               </article>
             ))}
