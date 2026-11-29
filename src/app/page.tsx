@@ -201,7 +201,7 @@ export default function HomePage() {
                 </div>
                 <div className="signature-card-content">
                   <h3>{isSw ? item.titleSw : item.title}</h3>
-                  <AddToCartButton name={item.title} compact />
+                  <AddToCartButton name={item.title} />
                 </div>
               </article>
             ))}

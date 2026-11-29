@@ -79,10 +79,10 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="info-strip">
-                <h3>Google Drive</h3>
+                <h3>{isSw ? "Gundua SUPER Chris" : "Explore SUPER Chris"}</h3>
                 <ul>
-                  <li><a href={siteConfig.driveMenuUrl} target="_blank" rel="noopener noreferrer">{isSw ? "Menyu kamili (PDF)" : "Full menu (PDF)"}</a></li>
-                  <li><a href={siteConfig.driveClassesUrl} target="_blank" rel="noopener noreferrer">{isSw ? "Ratiba ya mafunzo" : "Class schedule"}</a></li>
+                  <li><Link href="/menu">{isSw ? "Menyu" : "Browse the menu"}</Link></li>
+                  <li><Link href="/classes">{isSw ? "Mafunzo ya kuoka" : "Baking classes"}</Link></li>
                   <li><Link href="/gallery">{isSw ? "Picha za bakery" : "Photo gallery"}</Link></li>
                 </ul>
               </div>

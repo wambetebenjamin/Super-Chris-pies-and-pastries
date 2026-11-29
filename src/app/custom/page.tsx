@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { siteConfig, whatsappUrl } from "@/lib/site";
 
@@ -97,9 +98,9 @@ export default function CustomPage() {
               <li>{isSw ? "Tafadhali eleza kama kuna mzio au mahitaji maalum ya chakula." : "Please let us know about allergies or dietary requirements when ordering."}</li>
             </ul>
             <div style={{ marginTop: 16, display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <a href={siteConfig.driveMenuUrl} className="btn-outline-sc" target="_blank" rel="noopener noreferrer">
-                {isSw ? "Tazama menyu kamili" : "View full menu on Google Drive"}
-              </a>
+              <Link href="/menu" className="btn-outline-sc">
+                {isSw ? "Tazama menyu" : "Browse the menu"}
+              </Link>
               <a href={`mailto:${siteConfig.email}`} className="btn-outline-sc">{siteConfig.email}</a>
             </div>
           </div>
