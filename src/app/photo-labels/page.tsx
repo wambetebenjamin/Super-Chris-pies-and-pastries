@@ -6,7 +6,7 @@ import { productNames } from "@/lib/products";
 
 const photoFiles = Array.from({ length: 52 }, (_, index) =>
   `repo-${String(index + 1).padStart(2, "0")}.jpg`,
-).filter((file) => file !== "repo-34.jpg" && file !== "repo-52.jpg");
+).filter((file) => !["repo-01.jpg", "repo-02.jpg", "repo-03.jpg", "repo-04.jpg", "repo-34.jpg", "repo-50.jpg", "repo-52.jpg"].includes(file));
 const sessionKey = "super-chris-photo-label-admin";
 const skipValue = "__skip__";
 
