@@ -116,21 +116,26 @@ export default function HomePage() {
                   </h1>
                   <h2>{t("home.heroSubtitle")}</h2>
                   <p>{t("home.heroBody")}</p>
-                  <div className="book-btn" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+                  <div className="hero-actions">
                     <a
                       href={whatsappUrl("Hi SUPER Chris Pies and Pastries, I would like to place an order. Please help me with your menu and availability.")}
-                      className="table-btn hvr-underline-from-center"
+                      className="hero-action hero-action-primary"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
+                      <i className="fa fa-whatsapp" aria-hidden="true"></i>
                       {t("common.orderNow")}
+                      <i className="fa fa-arrow-right hero-action-arrow" aria-hidden="true"></i>
                     </a>
-                    <Link href="/classes" className="table-btn hvr-underline-from-center" style={{ background: "transparent" }}>
+                    <Link href="/classes" className="hero-action hero-action-secondary">
+                      <i className="fa fa-graduation-cap" aria-hidden="true"></i>
                       {t("common.bookClass")}
+                      <i className="fa fa-arrow-right hero-action-arrow" aria-hidden="true"></i>
                     </Link>
                   </div>
-                  <a href="#about" aria-label="Scroll to about section">
-                    <div className="mouse"></div>
+                  <a className="scroll-cue" href="#about" aria-label="Explore the bakery story below">
+                    <span className="scroll-cue-icon"><i className="fa fa-angle-down" aria-hidden="true"></i></span>
+                    <span>{isSw ? "Gundua zaidi" : "Explore the bakery"}</span>
                   </a>
                 </div>
               </div>
@@ -174,41 +179,48 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="special-menu pad-top-100 parallax" style={{ backgroundImage: "url(/images/repo/repo-30.jpg)" }}>
+      <section id="special-menu" className="special-menu">
         <div className="container">
-          <div className="row">
-            <div className="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-              <div className="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
-                <h2 className="block-title color-white text-center">{t("home.specialTitle")}</h2>
-                <h5 className="title-caption text-center">{t("home.specialCaption")}</h5>
-              </div>
-              <div className="special-box">
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
-                  {specials.map((item) => (
-                    <div key={item.title} className="item item-type-zoom" style={{ margin: 0 }}>
-                      <div className="item-hover" style={{ position: "absolute" }}>
-                        <div className="item-info">
-                          <div className="headline">
-                            {isSw ? item.titleSw : item.title}
-                            <div className="line"></div>
-                            <div className="dit-line">{isSw ? item.descSw : item.desc}</div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="item-img">
-                        <Image src={sharedImageByName[item.title] || item.image} alt={isSw ? item.titleSw : item.title} width={600} height={450} style={{ width: "100%", height: 320, objectFit: "cover" }} />
-                      </div>
-                    </div>
-                  ))}
+          <header className="section-heading">
+            <span className="section-eyebrow">{isSw ? "Zilizopendwa" : "Made fresh in Nairobi"}</span>
+            <h2 className="block-title">{t("home.specialTitle")}</h2>
+            <p className="section-lead">{t("home.specialCaption")}</p>
+          </header>
+          <div className="specials-grid">
+            {specials.map((item) => (
+              <article key={item.title} className="signature-card">
+                <div className="signature-card-image">
+                  <Image
+                    src={sharedImageByName[item.title] || item.image}
+                    alt={isSw ? item.titleSw : item.title}
+                    width={600}
+                    height={450}
+                  />
+                  <span className="signature-card-tag"><i className="fa fa-star" aria-hidden="true"></i> {isSw ? "Chaguo maalum" : "Signature pick"}</span>
                 </div>
-              </div>
-              <div style={{ textAlign: "center", marginTop: 10 }}>
-                <Link href="/menu" className="btn-primary-sc white-hover">{t("common.viewMenu")}</Link>
-              </div>
-            </div>
+                <div className="signature-card-content">
+                  <h3>{isSw ? item.titleSw : item.title}</h3>
+                  <a
+                    className="signature-card-link"
+                    href={whatsappUrl(`Hi SUPER Chris Pies and Pastries, please confirm availability and price for ${item.title}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i className="fa fa-whatsapp" aria-hidden="true"></i>
+                    {isSw ? "Uliza kuhusu bidhaa hii" : "Ask about this treat"}
+                    <i className="fa fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="section-footer-action">
+            <Link href="/menu" className="btn-primary-sc">
+              {t("common.viewMenu")} <i className="fa fa-arrow-right" aria-hidden="true"></i>
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
 
       <div className="about-main pad-top-100 pad-bottom-100">
         <div className="container">
@@ -251,30 +263,31 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="team-main pad-top-100 pad-bottom-100 parallax" style={{ backgroundImage: "url(/images/repo/repo-35.jpg)" }}>
+      <section className="team-main parallax" style={{ backgroundImage: "url(/images/repo/repo-35.jpg)" }}>
         <div className="container">
-          <div className="row">
-            <div className="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-              <div className="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
-                <h2 className="block-title text-center">{t("home.classesTeaserTitle")}</h2>
-                <p className="title-caption text-center">{t("home.classesTeaserBody")}</p>
-                <div style={{ textAlign: "center", display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-                  <Link href="/classes" className="btn-primary-sc white-hover">{t("common.viewClasses")}</Link>
-                  <a
-                    href={whatsappUrl("Hi SUPER Chris Pies and Pastries, I would like to book a baking class. Please share the schedule and availability.")}
-                    className="btn-outline-sc"
-                    style={{ color: "#fff", borderColor: "#fff" }}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t("common.reserveOnWhatsApp")}
-                  </a>
-                </div>
-              </div>
+          <div className="classes-cta-card">
+            <span className="section-eyebrow">{isSw ? "Jifunze kwa vitendo" : "Learn by doing"}</span>
+            <h2 className="block-title">{t("home.classesTeaserTitle")}</h2>
+            <p>{t("home.classesTeaserBody")}</p>
+            <div className="classes-cta-actions">
+              <Link href="/classes" className="btn-primary-sc">
+                <i className="fa fa-graduation-cap" aria-hidden="true"></i>
+                {t("common.viewClasses")}
+                <i className="fa fa-arrow-right" aria-hidden="true"></i>
+              </Link>
+              <a
+                href={whatsappUrl("Hi SUPER Chris Pies and Pastries, I would like to book a baking class. Please share the schedule and availability.")}
+                className="btn-outline-sc"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="fa fa-whatsapp" aria-hidden="true"></i>
+                {t("common.reserveOnWhatsApp")}
+              </a>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       <div className="gallery-main pad-top-100 pad-bottom-100">
         <div className="container">
