@@ -3,6 +3,7 @@ import "./globals.css";
 import { LocaleProvider } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { LenisProvider } from "@/components/LenisProvider";
 import { siteConfig } from "@/lib/site";
 import { Providers } from "@/components/Providers";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Header />
               <main id="main-content">{children}</main>
               <Footer />
+              <FloatingWhatsApp />
             </LenisProvider>
           </LocaleProvider>
         </Providers>

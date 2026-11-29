@@ -656,14 +656,14 @@ textarea:focus-visible {
   .photo-label-access > div { flex-direction: column; }
 }
 
-/* The home header sits over the hero without an opaque white bar or shadow. */
+/* Keep the home navigation visible without laying it over hero content. */
 .header-block-top.home-header {
-  position: absolute !important;
+  position: sticky !important;
   top: 0;
-  left: 0;
+  left: auto;
   width: 100%;
-  background: transparent !important;
-  box-shadow: none !important;
+  background: #f5f5f5 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
   z-index: 9999;
 }
 .home-header .main-menu .navbar-default .navbar-nav li a,
@@ -671,9 +671,16 @@ textarea:focus-visible {
 .home-header .logo-text,
 .home-header .logo-text small,
 .home-header .lang-switch button {
-  color: #fff;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  color: #202020;
+  text-shadow: none;
 }
 .home-header .lang-switch button {
-  border-color: rgba(255, 255, 255, 0.65);
+  border-color: rgba(32, 32, 32, 0.45);
 }
+
+/* Keep product-card labels readable without a dark hover veil. */
+.item-type-zoom .item-hover:hover:before {
+  content: none !important;
+  background: transparent !important;
+}
+.item-type-zoom .item-info { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
