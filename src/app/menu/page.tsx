@@ -52,8 +52,8 @@ export default function MenuPage() {
               <h2 className="block-title text-center">{isSw ? "Kila Kitu Kimeokwa kwa Upendo" : "Baked with Love"}</h2>
               <p className="section-lead">
                 {isSw
-                  ? "Bidhaa zote 50 zimeorodheshwa moja moja. Bei na upatikanaji huthibitishwa kabla ya oda kukamilika."
-                  : "All 50 items are listed individually. We confirm availability and pricing before your order is final."}
+                  ? "Bidhaa zote 50 zimeorodheshwa moja moja. Uliza kuhusu upatikanaji na bei; tutathibitisha gharama kabla ya kukamilisha oda."
+                  : "All 50 items are listed individually. Ask us about availability and pricing; we’ll confirm the current price before your order is final."}
               </p>
               <div style={{ textAlign: "center", marginBottom: 30, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
                 <Link href="/cart" className="btn-primary-sc"><i className="fa fa-shopping-basket" aria-hidden="true" style={{ marginRight: 8 }} />{isSw ? `Kikapu (${count})` : `View cart (${count})`}</Link>
