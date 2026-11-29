@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useLocale } from "@/lib/i18n";
+import Link from "next/link";
 import { siteConfig, whatsappUrl } from "@/lib/site";
 import { RecaptchaFields } from "@/components/RecaptchaFields";
 
@@ -82,7 +83,7 @@ export default function ContactPage() {
                 <ul>
                   <li><a href={siteConfig.driveMenuUrl} target="_blank" rel="noopener noreferrer">{isSw ? "Menyu kamili (PDF)" : "Full menu (PDF)"}</a></li>
                   <li><a href={siteConfig.driveClassesUrl} target="_blank" rel="noopener noreferrer">{isSw ? "Ratiba ya mafunzo" : "Class schedule"}</a></li>
-                  <li><a href={siteConfig.driveGalleryUrl} target="_blank" rel="noopener noreferrer">{isSw ? "Picha zaidi" : "Photo gallery"}</a></li>
+                  <li><Link href="/gallery">{isSw ? "Picha za bakery" : "Photo gallery"}</Link></li>
                 </ul>
               </div>
             </div>

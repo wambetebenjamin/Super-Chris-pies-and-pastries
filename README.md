@@ -47,7 +47,6 @@ Key values:
 - `NEXT_PUBLIC_CONTACT_EMAIL=superchrispiesandpastries@gmail.com`
 - `NEXT_PUBLIC_DRIVE_MENU_URL` - Google Drive full menu link
 - `NEXT_PUBLIC_DRIVE_CLASSES_URL` - Google Drive class schedule/details link
-- `NEXT_PUBLIC_DRIVE_GALLERY_URL` - Google Drive gallery link
 - `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `AUTH_SECRET`
 - `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY`
 
@@ -61,12 +60,11 @@ Real repository photos are the first priority and are stored in `public/images/r
 
 ## Google Drive Links
 
-Update Drive folder URLs in `.env.local`:
+Update the menu and class folder URLs in `.env.local`:
 - `NEXT_PUBLIC_DRIVE_MENU_URL`
 - `NEXT_PUBLIC_DRIVE_CLASSES_URL`
-- `NEXT_PUBLIC_DRIVE_GALLERY_URL`
 
-These appear on Menu, Classes, Gallery, and Contact pages.
+These links appear on Menu, Classes, and Contact pages.
 
 ## Design
 

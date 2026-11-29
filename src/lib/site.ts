@@ -19,9 +19,6 @@ export const siteConfig = {
   driveClassesUrl:
     process.env.NEXT_PUBLIC_DRIVE_CLASSES_URL ||
     "https://drive.google.com/drive/folders/your-classes-folder",
-  driveGalleryUrl:
-    process.env.NEXT_PUBLIC_DRIVE_GALLERY_URL ||
-    "https://drive.google.com/drive/folders/your-gallery-folder",
 };
 
 export const whatsappUrl = (message: string) => {

@@ -77,9 +77,9 @@ export default function MenuPage() {
                     const itemImage = sharedImageByName[item.name] || item.image;
                     return (
                     <div key={item.name} className="col-lg-4 col-md-6 col-sm-12 col-xs-12" style={{ marginBottom: 24 }}>
-                      <div className="sc-card">
+                      <article className="sc-card menu-product-card">
                         {itemImage ? (
-                          <Image src={itemImage} alt={item.name} width={800} height={600} style={{ width: "100%", height: 300, objectFit: "cover" }} />
+                          <Image className="menu-product-photo" src={itemImage} alt={item.name} width={800} height={600} />
                         ) : null}
                         <div className="sc-card-body">
                           <h3>{item.name}</h3>
@@ -87,7 +87,7 @@ export default function MenuPage() {
                           <div className="price-band">{isSw ? "Uliza bei" : "Ask for price"}</div>
                           <AddToCartButton name={item.name} />
                         </div>
-                      </div>
+                      </article>
                     </div>
                     );
                   })}

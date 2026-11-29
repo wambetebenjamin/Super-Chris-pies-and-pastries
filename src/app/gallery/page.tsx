@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
-import { siteConfig } from "@/lib/site";
 import { items } from "@/lib/products";
 
 type GalleryImage = { src: string; name: string };
@@ -51,17 +50,6 @@ export default function GalleryPage() {
           <div className="row">
             <div className="col-lg-12 col-md-12 col-sm-12 col-xs-12">
               <h2 className="block-title text-center">{isSw ? "Safi Kutoka Jikoni" : "Fresh from the Kitchen"}</h2>
-              <p className="section-lead">
-                {isSw
-                  ? "Kila picha ina jina lake halisi la bidhaa."
-                  : "Each photo is shown with its exact product label."}
-              </p>
-              <div style={{ textAlign: "center", marginBottom: 30 }}>
-                <a href={siteConfig.driveGalleryUrl} className="btn-outline-sc" target="_blank" rel="noopener noreferrer">
-                  <i className="fa fa-google" aria-hidden="true" style={{ marginRight: 8 }}></i>
-                  {isSw ? "Tazama picha zaidi kwenye Google Drive" : "View photo gallery on Google Drive"}
-                </a>
-              </div>
               <div className="gallery-grid">
                 {galleryImages.map((img) => (
                   <div key={`${img.src}-${img.name}`} className="gallery-item">
