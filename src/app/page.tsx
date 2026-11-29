@@ -172,7 +172,7 @@ export default function HomePage() {
               <div className="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
                 <div className="about-images">
                   <Image className="about-main" src="/images/repo/repo-06.jpg" alt="Apple Danish" width={500} height={500} style={{ width: "100%", height: "auto" }} />
-                  <Image className="about-inset" src="/images/repo/repo-03.jpg" alt="Tart Dough" width={200} height={200} />
+                  <Image className="about-inset" src="/images/repo/repo-18.jpg" alt="Chocolate Fingers - NEW" width={200} height={200} />
                 </div>
               </div>
             </div>

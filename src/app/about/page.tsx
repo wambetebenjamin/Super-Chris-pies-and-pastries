@@ -46,7 +46,7 @@ export default function AboutPage() {
             <div className="col-lg-6 col-md-6 col-sm-12 col-xs-12">
               <div className="about-images">
                 <Image className="about-main" src="/images/repo/repo-08.jpg" alt="SUPER Chris Pies and Pastries kitchen and baked goods" width={500} height={500} style={{ width: "100%", height: "auto" }} />
-                <Image className="about-inset" src="/images/repo/repo-04.jpg" alt="Fresh pastry detail from SUPER Chris kitchen" width={200} height={200} />
+                <Image className="about-inset" src="/images/repo/repo-14.jpg" alt="Cheese Croissant" width={200} height={200} />
               </div>
             </div>
           </div>

@@ -114,7 +114,6 @@ export const productImages: Partial<Record<string, string>> = {
   "Coffee Kisses": "/images/repo/repo-31.jpg",
   "Melting Moments": "/images/repo/repo-09.jpg",
   "Strawberry Stars": "/images/repo/repo-30.jpg",
-  "Tart Shells - 6pcs": "/images/repo/repo-50.jpg",
   "Strawberry Rhubarb Pie": "/images/repo/repo-39.jpg",
 };
 

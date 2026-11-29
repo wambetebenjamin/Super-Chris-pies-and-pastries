@@ -74,10 +74,10 @@ export default function MenuPage() {
                 <h3 className="block-title" style={{ fontSize: 40, marginBottom: 24 }}>{isSw ? cat.sw : cat.en}</h3>
                 <div className="row">
                   {catItems.map((item) => {
-                    const itemImage = sharedImageByName[item.name] || item.image;
+                    const itemImage = item.name.toLowerCase().includes("tart") ? undefined : (sharedImageByName[item.name] || item.image);
                     return (
                     <div key={item.name} className="col-lg-4 col-md-6 col-sm-12 col-xs-12" style={{ marginBottom: 24 }}>
-                      <article className="sc-card menu-product-card">
+                      <article className={`sc-card menu-product-card${itemImage ? "" : " menu-product-card-text"}`}>
                         {itemImage ? (
                           <Image className="menu-product-photo" src={itemImage} alt={item.name} width={800} height={600} />
                         ) : null}
