@@ -1087,7 +1087,8 @@ textarea:focus-visible {
 }
 
 /* Photo-first gallery: simple images and captions, no card chrome or dividers. */
-.gallery-page-hero { min-height: 300px; display: flex; align-items: flex-end; background-position: center 54%; }
+.gallery-page-hero { position: relative; min-height: 300px; display: flex; align-items: flex-end; overflow: hidden; background: #382d25; }
+.gallery-page-hero .gallery-hero-photo { z-index: 0; object-fit: cover; object-position: center 54%; }
 .gallery-page-hero .container { width: 100%; padding-bottom: 6px; }
 .gallery-page-hero h1 { margin-bottom: 8px; }
 .gallery-page-hero p { max-width: 620px; margin-bottom: 0; }

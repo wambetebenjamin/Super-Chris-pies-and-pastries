@@ -78,8 +78,6 @@ export default function MenuPage() {
                         ) : null}
                         <div className="sc-card-body">
                           <h3>{item.name}</h3>
-                          <p>{isSw ? "Tuulize kuhusu upatikanaji na bei." : "Ask us about availability and pricing."}</p>
-                          <div className="price-band">{isSw ? "Uliza bei" : "Ask for price"}</div>
                           <AddToCartButton name={item.name} />
                         </div>
                       </article>
