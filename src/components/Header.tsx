@@ -27,7 +27,7 @@ export function Header() {
 
   return (
     <div id="site-header">
-      <header id="header" className="header-block-top">
+      <header id="header" className={`header-block-top${pathname === "/" ? " home-header" : ""}`}>
         <div className="container">
           <div className="row">
             <div className="main-menu">

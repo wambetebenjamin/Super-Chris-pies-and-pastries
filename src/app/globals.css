@@ -286,7 +286,7 @@ textarea:focus-visible {
 /* Home hero crossfade and high-contrast headline */
 .banner.static-banner {
   background-position: center center;
-  background-attachment: scroll;
+  background-attachment: scroll !important;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -308,13 +308,6 @@ textarea:focus-visible {
   opacity: 1;
   transform: scale(1);
 }
-.banner.static-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.30);
-  z-index: 1;
-}
 .banner.static-banner .container {
   position: relative;
   z-index: 2;
@@ -335,10 +328,6 @@ textarea:focus-visible {
     transform: none;
   }
 }
-@media (min-width: 992px) {
-  .banner.static-banner { background-attachment: fixed; }
-}
-
 /* Keep image hover treatment neutral instead of red */
 .item-type-zoom .item-hover:hover:before {
   background: rgba(32, 32, 32, 0.48);
@@ -665,4 +654,26 @@ textarea:focus-visible {
 @media (max-width: 600px) {
   .photo-label-access { min-width: 0; }
   .photo-label-access > div { flex-direction: column; }
+}
+
+/* The home header sits over the hero without an opaque white bar or shadow. */
+.header-block-top.home-header {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 9999;
+}
+.home-header .main-menu .navbar-default .navbar-nav li a,
+.home-header .main-menu nav li a,
+.home-header .logo-text,
+.home-header .logo-text small,
+.home-header .lang-switch button {
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+.home-header .lang-switch button {
+  border-color: rgba(255, 255, 255, 0.65);
 }
