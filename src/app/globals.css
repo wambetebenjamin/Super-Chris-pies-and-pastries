@@ -656,14 +656,14 @@ textarea:focus-visible {
   .photo-label-access > div { flex-direction: column; }
 }
 
-/* Keep the home navigation visible without laying it over hero content. */
+/* Transparent compact navigation over the hero: no white banner or shadow. */
 .header-block-top.home-header {
-  position: sticky !important;
+  position: absolute !important;
   top: 0;
-  left: auto;
+  left: 0;
   width: 100%;
-  background: #f5f5f5 !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  background: transparent !important;
+  box-shadow: none !important;
   z-index: 9999;
 }
 .home-header .main-menu .navbar-default .navbar-nav li a,
@@ -672,11 +672,39 @@ textarea:focus-visible {
 .home-header .logo-text small,
 .home-header .lang-switch button {
   color: #202020;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.75);
+}
+.home-header .lang-switch button { border-color: rgba(32, 32, 32, 0.55); }
+.home-header .main-menu nav li a {
+  padding-top: 24px;
+  padding-bottom: 15px;
+}
+.home-header .main-menu nav li a .fa { margin-right: 6px; font-size: 14px; }
+.home-header .logo-text { padding-top: 10px; padding-bottom: 10px; }
+@media (max-width: 992px) {
+  .home-header .navbar-collapse.collapse.in,
+  .home-header .navbar-collapse.collapse.show { background: #f5f5f5 !important; }
+  .home-header .main-menu nav li a { padding: 13px 15px; }
+}
+
+/* Clear, high-contrast copy over the photo without tinting the whole section. */
+.special-menu .block-title,
+.special-menu .title-caption {
+  position: relative;
+  z-index: 2;
+  display: table;
+  width: fit-content;
+  max-width: min(100%, 760px);
+  margin-right: auto;
+  margin-left: auto;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: rgba(255, 248, 238, 0.94);
+  color: #202020;
   text-shadow: none;
 }
-.home-header .lang-switch button {
-  border-color: rgba(32, 32, 32, 0.45);
-}
+.special-menu .block-title { color: #b84316; }
+.special-menu .title-caption { line-height: 1.5; }
 
 /* Keep product-card labels readable without a dark hover veil. */
 .item-type-zoom .item-hover:hover:before {

@@ -6,14 +6,14 @@ import { useEffect, useState } from "react";
 import { useLocale } from "@/lib/i18n";
 
 const navItems = [
-  { href: "/", key: "nav.home" },
-  { href: "/menu", key: "nav.menu" },
-  { href: "/custom", key: "nav.custom" },
-  { href: "/classes", key: "nav.classes" },
-  { href: "/about", key: "nav.about" },
-  { href: "/gallery", key: "nav.gallery" },
-  { href: "/order", key: "nav.order" },
-  { href: "/contact", key: "nav.contact" },
+  { href: "/", key: "nav.home", icon: "fa-home" },
+  { href: "/menu", key: "nav.menu", icon: "fa-cutlery" },
+  { href: "/custom", key: "nav.custom", icon: "fa-birthday-cake" },
+  { href: "/classes", key: "nav.classes", icon: "fa-graduation-cap" },
+  { href: "/about", key: "nav.about", icon: "fa-info-circle" },
+  { href: "/gallery", key: "nav.gallery", icon: "fa-picture-o" },
+  { href: "/order", key: "nav.order", icon: "fa-shopping-cart" },
+  { href: "/contact", key: "nav.contact", icon: "fa-envelope" },
 ];
 
 export function Header() {
@@ -62,7 +62,8 @@ export function Header() {
                       return (
                         <li key={item.href} className={active ? "active" : undefined}>
                           <Link href={item.href} onClick={() => setOpen(false)}>
-                            {t(item.key)}
+                            <i className={`fa ${item.icon}`} aria-hidden="true"></i>
+                            <span>{t(item.key)}</span>
                           </Link>
                         </li>
                       );
