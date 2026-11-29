@@ -1001,3 +1001,9 @@ textarea:focus-visible {
   .signature-card, .signature-card-image img, .sc-card, .sc-card img, .btn-primary-sc, .btn-outline-sc { transition: none !important; }
   .btn-primary-sc::after, .btn-outline-sc::after { display: none; }
 }
+
+/* Internal pages have no site navbar, so bring their hero content up with it. */
+.page-hero { padding-top: 108px; }
+@media (max-width: 768px) {
+  .page-hero { padding-top: 92px; }
+}
