@@ -6,7 +6,7 @@ import { whatsappUrl } from "@/lib/site";
 
 export default function CartPage() {
   const { items, count, removeItem, setQuantity, clearCart } = useCart();
-  const orderMessage = `Hi SUPER Chris Pies and Pastries, I would like to order:\n${items.map((line) => `${line.quantity} × ${line.name}`).join("\n")}\nPlease confirm availability, pricing and collection or delivery details.`;
+  const orderMessage = `Hi SUPER Chris Pies and Pastries, I would like to order:\n${items.map((line) => `${line.quantity} × ${line.name}`).join("\n")}\nPlease confirm whether each item is available freshly baked or frozen, along with pricing and collection or delivery details.`;
 
   return (
     <>

@@ -77,7 +77,7 @@ export default function OrderPage() {
                 </ul>
               </div>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 20 }}>
-                <a href={whatsappUrl("Hi SUPER Chris Pies and Pastries, I would like to place an order. Please share your menu and availability.")} className="btn-primary-sc" target="_blank" rel="noopener noreferrer">
+                <a href={whatsappUrl("Hi SUPER Chris Pies and Pastries, I would like to place an order or ask about a baking class. Please share details and clarify whether items are available freshly baked or frozen.")} className="btn-primary-sc" target="_blank" rel="noopener noreferrer">
                   <i className="fa fa-whatsapp" aria-hidden="true" style={{ marginRight: 8 }}></i>
                   {isSw ? "Agiza kwenye WhatsApp" : "Order on WhatsApp"}
                 </a>
