@@ -78,7 +78,7 @@ export default function GalleryPage() {
         </div>
       </div>
 
-      <main className="gallery-plain">
+      <section className="gallery-plain" aria-label={isSw ? "Picha kutoka jikoni" : "Photos from the kitchen"}>
         <div className="container">
           <header className="gallery-plain-heading">
             <h2>{isSw ? "Kutoka jikoni" : "From the kitchen"}</h2>
@@ -101,7 +101,7 @@ export default function GalleryPage() {
             ))}
           </div>
         </div>
-      </main>
+      </section>
       {activeImageIndex !== null && galleryImages[activeImageIndex] && (
         <div className="gallery-lightbox" role="presentation" onClick={() => setActiveImageIndex(null)}>
           <div className="gallery-lightbox-panel" role="dialog" aria-modal="true" aria-label={isSw ? "Picha katika mwonekano mkubwa" : "Photo viewer"} onClick={(event) => event.stopPropagation()}>

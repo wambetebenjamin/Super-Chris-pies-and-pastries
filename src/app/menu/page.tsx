@@ -52,8 +52,8 @@ export default function MenuPage() {
               <h2 className="block-title text-center">{isSw ? "Kila Kitu Kimeokwa kwa Upendo" : "Baked with Love"}</h2>
               <p className="section-lead">
                 {isSw
-                  ? "Bidhaa zote 50 zimeorodheshwa moja moja. Uliza kuhusu upatikanaji na bei; tutathibitisha gharama kabla ya kukamilisha oda."
-                  : "All 50 items are listed individually. Ask us about availability and pricing; we’ll confirm the current price before your order is final."}
+                  ? `Bidhaa zote ${items.length} zimeorodheshwa moja moja. Uliza kuhusu bei na upatikanaji, na kama bidhaa zinapatikana zikiwa zimeokwa au zimegandishwa; tutathibitisha kupitia WhatsApp.`
+                  : `All ${items.length} items are listed individually. Ask about pricing and availability, and whether each item is available freshly baked or frozen; we’ll confirm on WhatsApp.`}
               </p>
               <div style={{ textAlign: "center", marginBottom: 30, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
                 <Link href="/cart" className="btn-primary-sc"><i className="fa fa-shopping-basket" aria-hidden="true" style={{ marginRight: 8 }} />{isSw ? `Kikapu (${count})` : `View cart (${count})`}</Link>
@@ -69,7 +69,7 @@ export default function MenuPage() {
                 <h3 className="block-title" style={{ fontSize: 40, marginBottom: 24 }}>{isSw ? cat.sw : cat.en}</h3>
                 <div className="row">
                   {catItems.map((item) => {
-                    const itemImage = item.name.toLowerCase().includes("tart") ? undefined : (sharedImageByName[item.name] || item.image);
+                    const itemImage = sharedImageByName[item.name] || item.image;
                     return (
                     <div key={item.name} className="col-lg-4 col-md-6 col-sm-12 col-xs-12" style={{ marginBottom: 24 }}>
                       <article className={`sc-card menu-product-card${itemImage ? "" : " menu-product-card-text"}`}>

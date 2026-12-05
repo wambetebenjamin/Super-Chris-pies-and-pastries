@@ -6,7 +6,7 @@ import { useLocale } from "@/lib/i18n";
 export function FloatingWhatsApp() {
   const { t } = useLocale();
   const href = whatsappUrl(
-    "Hi SUPER Chris Pies and Pastries, I would like to place an order or ask about a baking class. Please share details."
+    "Hi SUPER Chris Pies and Pastries, I would like to place an order or ask about a baking class. Please share details and clarify whether items are available freshly baked or frozen."
   );
   return (
     <a

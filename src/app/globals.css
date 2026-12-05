@@ -26,10 +26,14 @@
 }
 
 html {
+  height: auto;
+  min-height: 100%;
   scroll-behavior: auto;
 }
 
 body {
+  height: auto;
+  min-height: 100%;
   overflow-x: hidden;
   min-width: 320px;
 }
@@ -1113,7 +1117,7 @@ textarea:focus-visible {
 .classes-cta-card > p { max-width: 710px; margin: 0 auto 26px; color: #fff; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.65; text-shadow: 0 2px 8px rgba(0,0,0,.82); }
 .classes-cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
-/* The Tart Shells listing remains text-only after its photo was removed. */
+/* Text-only product cards remain available when no matching photo exists. */
 .menu-product-card-text { min-height: 0 !important; display: block !important; overflow: visible !important; border: 0 !important; border-bottom: 1px solid #e7ddd4 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
 .menu-product-card-text::before { display: none; }
 .menu-product-card-text .sc-card-body { position: static; padding: 12px 0 20px; color: #30271f; }
