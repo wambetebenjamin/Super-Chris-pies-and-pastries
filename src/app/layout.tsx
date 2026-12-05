@@ -15,7 +15,8 @@ export const metadata: Metadata = {
     template: "%s | SUPER Chris Pies and Pastries",
   },
   description: siteConfig.oneLiner,
-  metadataBase: new URL("https://super-chris-pies.vercel.app"),
+  applicationName: "SUPER Chris Pies and Pastries",
+  metadataBase: new URL("https://super-chris-pies-and-pastries.vercel.app"),
   openGraph: {
     title: "SUPER Chris Pies and Pastries",
     description: siteConfig.oneLiner,
@@ -24,8 +25,12 @@ export const metadata: Metadata = {
     siteName: "SUPER Chris Pies and Pastries",
   },
   icons: {
-    icon: "/logo.svg",
-    apple: "/logo.svg",
+    icon: [
+      { url: "/icons/app-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/app-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
   },
 };
 
