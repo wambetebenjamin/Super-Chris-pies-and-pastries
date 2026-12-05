@@ -26,10 +26,14 @@
 }
 
 html {
+  height: auto;
+  min-height: 100%;
   scroll-behavior: auto;
 }
 
 body {
+  height: auto;
+  min-height: 100%;
   overflow-x: hidden;
   min-width: 320px;
 }
