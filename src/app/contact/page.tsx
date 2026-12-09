@@ -12,6 +12,7 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState("");
   const [recaptchaToken, setRecaptchaToken] = useState("");
   const [v2Token, setV2Token] = useState("");
@@ -49,8 +50,22 @@ export default function ContactPage() {
       }
     }
     const msg = `Hi SUPER Chris Pies and Pastries, my name is ${name} (${email}).\n${message}`;
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "enquiry", name, email, message, locale, website }),
+      });
+      const result = await response.json();
+      if (response.ok && result.ok) {
+        setStatus(isSw ? `Asante! Tumepokea ujumbe wako (${result.reference}).` : `Thanks! We received your enquiry (${result.reference}).`);
+        return;
+      }
+    } catch {
+      // Keep WhatsApp available if the enquiry inbox is not configured or reachable.
+    }
     window.open(whatsappUrl(msg), "_blank", "noopener,noreferrer");
-    setStatus(isSw ? "WhatsApp imefunguliwa na ujumbe wako." : "WhatsApp opened with your message.");
+    setStatus(isSw ? "WhatsApp imefunguliwa na ujumbe wako." : "The enquiry inbox is not connected yet, so WhatsApp opened with your message.");
   };
 
   return (
@@ -92,8 +107,18 @@ export default function ContactPage() {
               <div className="sc-card">
                 <div className="sc-card-body">
                   <h3>{isSw ? "Tuma Ujumbe" : "Send a Message"}</h3>
-                  <p>{isSw ? "Fomu hii itafungua WhatsApp na ujumbe wako kwa urahisi." : "This form opens WhatsApp with your message for quick confirmation."}</p>
+                  <p>{isSw ? "Tuma swali lako. Ikiwa kisanduku chetu cha mtandaoni hakipatikani, tutafungua WhatsApp kama njia mbadala." : "Send your enquiry here. If our online inbox is unavailable, we will open WhatsApp as a fallback."}</p>
                   <form className="sc-form" onSubmit={onSubmit}>
+                    <input
+                      type="text"
+                      name="website"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      style={{ position: "absolute", left: "-10000px", width: 1, height: 1 }}
+                    />
                     <div className="form-box">
                       <label htmlFor="contact-name">{isSw ? "Jina" : "Name"}</label>
                       <input id="contact-name" value={name} onChange={(e) => setName(e.target.value)} required />
@@ -107,7 +132,7 @@ export default function ContactPage() {
                       <textarea id="contact-message" value={message} onChange={(e) => setMessage(e.target.value)} required />
                     </div>
                     <RecaptchaFields onTokenChange={onTokenChange} onV2TokenChange={onV2TokenChange} v2Required={v2Required} />
-                    <button type="submit" className="btn-primary-sc" style={{ width: "100%" }}>{isSw ? "Tuma kupitia WhatsApp" : "Send via WhatsApp"}</button>
+                    <button type="submit" className="btn-primary-sc" style={{ width: "100%" }}>{isSw ? "Tuma Ujumbe" : "Send Enquiry"}</button>
                     {status && <p role="status" style={{ marginTop: 12, color: "#1f1f1f" }}>{status}</p>}
                   </form>
                 </div>

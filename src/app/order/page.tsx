@@ -9,9 +9,12 @@ export default function OrderPage() {
   const { locale } = useLocale();
   const isSw = locale === "sw";
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [item, setItem] = useState("");
   const [date, setDate] = useState("");
   const [notes, setNotes] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState("");
   const [recaptchaToken, setRecaptchaToken] = useState("");
   const [v2Token, setV2Token] = useState("");
@@ -48,9 +51,23 @@ export default function OrderPage() {
         }
       }
     }
-    const msg = `Hi SUPER Chris Pies and Pastries, I would like to place an order.\nName: ${name}\nOrder: ${item}\nDate needed: ${date}\nNotes: ${notes}`;
+    const msg = `Hi SUPER Chris Pies and Pastries, I would like to place an order.\nName: ${name}\nEmail: ${email || "Not provided"}\nPhone: ${phone || "Not provided"}\nOrder: ${item}\nDate needed: ${date || "Not specified"}\nNotes: ${notes || "None"}`;
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "order", name, email, phone, item, dateNeeded: date, notes, locale, website }),
+      });
+      const result = await response.json();
+      if (response.ok && result.ok) {
+        setStatus(isSw ? `Asante! Tumepokea ombi lako la oda (${result.reference}).` : `Thanks! We received your order request (${result.reference}).`);
+        return;
+      }
+    } catch {
+      // WhatsApp remains the fallback if the enquiry inbox is not configured or reachable.
+    }
     window.open(whatsappUrl(msg), "_blank", "noopener,noreferrer");
-    setStatus(isSw ? "WhatsApp imefunguliwa na oda yako." : "WhatsApp opened with your order details.");
+    setStatus(isSw ? "WhatsApp imefunguliwa na oda yako." : "The online order inbox is not connected yet, so WhatsApp opened with your details.");
   };
 
   return (
@@ -93,11 +110,29 @@ export default function OrderPage() {
               <div className="sc-card">
                 <div className="sc-card-body">
                   <h3>{isSw ? "Fomu ya Kuagiza Haraka" : "Quick Order Form"}</h3>
-                  <p>{isSw ? "Jaza fomu hii na tutafungua WhatsApp na maelezo yako." : "Fill this form and we will open WhatsApp with your details."}</p>
+                  <p>{isSw ? "Tuma ombi lako la oda. Ikiwa kisanduku cha mtandaoni hakipatikani, tutafungua WhatsApp." : "Send your order request. If our online inbox is unavailable, we will open WhatsApp."}</p>
                   <form className="sc-form" onSubmit={handleSubmit}>
+                    <input
+                      type="text"
+                      name="website"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      style={{ position: "absolute", left: "-10000px", width: 1, height: 1 }}
+                    />
                     <div className="form-box">
                       <label htmlFor="order-name">{isSw ? "Jina lako" : "Your name"}</label>
                       <input id="order-name" value={name} onChange={(e) => setName(e.target.value)} required />
+                    </div>
+                    <div className="form-box">
+                      <label htmlFor="order-email">{isSw ? "Barua pepe (si lazima)" : "Email (optional, for a receipt)"}</label>
+                      <input id="order-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+                    </div>
+                    <div className="form-box">
+                      <label htmlFor="order-phone">{isSw ? "Simu (si lazima)" : "Phone (optional)"}</label>
+                      <input id="order-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
                     </div>
                     <div className="form-box">
                       <label htmlFor="order-item">{isSw ? "Unataka kuagiza nini?" : "What would you like to order?"}</label>
@@ -112,7 +147,7 @@ export default function OrderPage() {
                       <textarea id="order-notes" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={isSw ? "Mzio, ukubwa, ladha, nk." : "Allergies, size, flavour, etc."} />
                     </div>
                     <RecaptchaFields onTokenChange={onTokenChange} onV2TokenChange={onV2TokenChange} v2Required={v2Required} />
-                    <button type="submit" className="btn-primary-sc" style={{ width: "100%" }}>{isSw ? "Tuma kupitia WhatsApp" : "Send via WhatsApp"}</button>
+                    <button type="submit" className="btn-primary-sc" style={{ width: "100%" }}>{isSw ? "Tuma Ombi la Oda" : "Submit Order Request"}</button>
                     {status && <p role="status" style={{ marginTop: 12 }}>{status}</p>}
                   </form>
                 </div>
