@@ -68,7 +68,7 @@ export const productNames: { name: string; category: string }[] = [
 ];
 
 export const productImages: Partial<Record<string, string>> = {
-  "Minced Beef Pie": "/images/products/minced-beef-pie.png",
+  "Minced Beef Pie": "/images/repo/repo-08.jpg",
   "Chicken Pie": "/images/repo/repo-47.jpg",
   "Classic Butter Croissant": "/images/repo/repo-26.jpg",
   "Classic Cinnamon Roll": "/images/repo/repo-46.jpg",

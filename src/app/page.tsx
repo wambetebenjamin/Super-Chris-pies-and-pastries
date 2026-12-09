@@ -13,7 +13,7 @@ const specials = [
     titleSw: "Minced Beef Pie",
     desc: "See this item in our menu and message us to check availability and pricing.",
     descSw: "Tazama bidhaa hii kwenye menyu na ututumie ujumbe kuuliza upatikanaji na bei.",
-    image: "/images/products/minced-beef-pie.png",
+    image: "/images/repo/repo-08.jpg",
   },
   {
     title: "Classic Butter Croissant",
@@ -39,7 +39,7 @@ const specials = [
 ];
 
 const heroSlides = [
-  "/images/products/minced-beef-pie.png",
+  "/images/repo/repo-08.jpg",
   "/images/repo/repo-26.jpg",
   "/images/repo/repo-48.jpg",
   "/images/repo/repo-46.jpg",
@@ -47,7 +47,7 @@ const heroSlides = [
 
 const galleryPreview = [
   { src: "/images/repo/repo-05.jpg", name: "Pumpkin Pie" },
-  { src: "/images/products/minced-beef-pie.png", name: "Minced Beef Pie" },
+  { src: "/images/repo/repo-08.jpg", name: "Minced Beef Pie" },
   { src: "/images/repo/repo-12.jpg", name: "Peach Danish" },
   { src: "/images/repo/repo-18.jpg", name: "Chocolate Fingers - NEW" },
   { src: "/images/repo/repo-22.jpg", name: "Lemon Cinnamon Roll" },
