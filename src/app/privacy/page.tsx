@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-};
+export const metadata = pageMetadata(
+  "Privacy Policy",
+  "Read how SUPER Chris Pies and Pastries handles information shared through enquiries, orders and classes.",
+  "/privacy",
+);
 
 export default function PrivacyPage() {
   return (
@@ -27,6 +29,7 @@ export default function PrivacyPage() {
                 <ul>
                   <li>Contact details you provide, such as your name, email address, and phone number.</li>
                   <li>Order or class details you send through WhatsApp, email, or forms.</li>
+                  <li>When the secure website inbox is enabled, form submissions are stored in a private Google Sheet in the bakery’s Google Drive so staff can respond and manage request status.</li>
                   <li>Basic website preferences, such as language and cookie consent.</li>
                 </ul>
               </div>

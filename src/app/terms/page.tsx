@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Terms",
-};
+export const metadata = pageMetadata(
+  "Terms of Service",
+  "Review the ordering, availability and class booking terms for SUPER Chris Pies and Pastries.",
+  "/terms",
+);
 
 export default function TermsPage() {
   return (
