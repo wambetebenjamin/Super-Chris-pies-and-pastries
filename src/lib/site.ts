@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: "Super fresh pies. Pastries made with love.",
   oneLiner:
     "Fresh pies, pastries and custom cakes from a Nairobi bakery. Order on WhatsApp or join a hands-on baking class with SUPER Chris Pies and Pastries.",
-  url: "https://super-chris-pies-and-pastries.vercel.app",
+  url: "https://superchrispiesandpastries.co.ke",
   email: "superchrispiesandpastries@gmail.com",
   phone: "0710832150",
   whatsappNumber: "254710832150",
