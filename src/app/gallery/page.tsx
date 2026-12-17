@@ -93,7 +93,7 @@ export default function GalleryPage() {
                   onClick={() => setActiveImageIndex(index)}
                   aria-label={`${isSw ? "Fungua picha" : "View photo"}: ${image.name}`}
                 >
-                  <Image src={image.src} alt={image.name} width={900} height={700} quality={65} sizes="(max-width: 420px) 100vw, (max-width: 760px) 50vw, 33vw" />
+                  <Image src={image.src} alt={image.name} width={900} height={700} unoptimized sizes="(max-width: 420px) 100vw, (max-width: 760px) 50vw, 33vw" />
                   <span className="gallery-zoom-hint" aria-hidden="true"><i className="fa fa-search-plus" /></span>
                 </button>
                 <figcaption>{image.name}</figcaption>
@@ -107,7 +107,7 @@ export default function GalleryPage() {
           <div className="gallery-lightbox-panel" role="dialog" aria-modal="true" aria-label={isSw ? "Picha katika mwonekano mkubwa" : "Photo viewer"} onClick={(event) => event.stopPropagation()}>
             <button type="button" className="gallery-lightbox-close" onClick={() => setActiveImageIndex(null)} aria-label={isSw ? "Funga" : "Close photo viewer"}>×</button>
             {galleryImages.length > 1 && <button type="button" className="gallery-lightbox-nav previous" onClick={() => setActiveImageIndex((activeImageIndex - 1 + galleryImages.length) % galleryImages.length)} aria-label={isSw ? "Picha iliyotangulia" : "Previous photo"}>‹</button>}
-            <Image src={galleryImages[activeImageIndex].src} alt={galleryImages[activeImageIndex].name} width={1600} height={1200} sizes="92vw" quality={75} priority />
+            <Image src={galleryImages[activeImageIndex].src} alt={galleryImages[activeImageIndex].name} width={1600} height={1200} sizes="92vw" unoptimized priority />
             {galleryImages.length > 1 && <button type="button" className="gallery-lightbox-nav next" onClick={() => setActiveImageIndex((activeImageIndex + 1) % galleryImages.length)} aria-label={isSw ? "Picha inayofuata" : "Next photo"}>›</button>}
             <p className="gallery-lightbox-caption">{galleryImages[activeImageIndex].name}<span>{activeImageIndex + 1} / {galleryImages.length}</span></p>
           </div>
