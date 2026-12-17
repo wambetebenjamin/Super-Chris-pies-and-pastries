@@ -76,7 +76,7 @@ export const productImages: Partial<Record<string, string>> = {
   "Sausage Roll": "/images/repo/repo-15.jpg",
   "Samosa": "/images/repo/repo-07.jpg",
   "Pick Your 3 Favorite Pizzas": "/images/products/pizza-selection.jpg",
-  "Tart Shells - 6pcs": "/images/products/tart-shells.jpg",
+  "Tart Shells - 6pcs": "/images/products/tart-shells-oval.jpg",
   "Vegetable Pie": "/images/repo/repo-32.jpg",
   "Apple Pie": "/images/products/apple-pie.jpg",
   "Cherry Pie": "/images/products/cherry-pie.jpg",
