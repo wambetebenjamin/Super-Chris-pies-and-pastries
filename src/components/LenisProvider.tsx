@@ -9,8 +9,8 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Keep native touch scrolling on the long photo grid; it behaves more reliably on mobile.
-    if (prefersReduced || pathname === "/gallery") return;
+    // Native scrolling keeps touch and compact-screen navigation reliable.
+    if (prefersReduced || pathname === "/gallery" || window.matchMedia("(max-width: 1199px), (pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
       duration: 1.2,
