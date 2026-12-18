@@ -15,7 +15,7 @@ const bakeryStructuredData = {
   name: siteConfig.name,
   url: siteConfig.url,
   logo: `${siteConfig.url}/logo.svg`,
-  image: `${siteConfig.url}/images/products/pizza-selection.jpg`,
+  image: `${siteConfig.url}/images/homepage-share.jpg`,
   description: siteConfig.oneLiner,
   email: siteConfig.email,
   telephone: `+${siteConfig.whatsappNumber}`,
@@ -62,10 +62,10 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: "/images/products/pizza-selection.jpg",
+        url: "/images/homepage-share.jpg",
         width: 1200,
-        height: 800,
-        alt: "Pies and pastries from SUPER Chris Pies and Pastries in Nairobi",
+        height: 630,
+        alt: "SUPER Chris Pies and Pastries homepage, featuring a freshly baked pie",
       },
     ],
   },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SUPER Chris Pies and Pastries | Nairobi Bakery",
     description: siteConfig.oneLiner,
-    images: ["/images/products/pizza-selection.jpg"],
+    images: ["/images/homepage-share.jpg"],
   },
 
   icons: {
