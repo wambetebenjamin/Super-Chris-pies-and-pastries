@@ -23,87 +23,45 @@ export function Header() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
 
+  useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  if (pathname !== "/") return null;
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <div id="site-header">
-      <header id="header" className={`header-block-top${pathname === "/" ? " home-header" : ""}`}>
-        <div className="container">
-          <div className="row">
-            <div className="main-menu">
-              <nav className="navbar navbar-default" id="mainNav" aria-label="Main navigation">
-                <div className="navbar-header">
-                  <button
-                    type="button"
-                    className={`navbar-toggle${open ? " active" : ""}`}
-                    aria-expanded={open}
-                    aria-controls="navbar"
-                    aria-label={open ? "Close menu" : "Open menu"}
-                    onClick={() => setOpen((v) => !v)}
-                  >
-                    <span className="sr-only">Toggle navigation</span>
-                    <span className="icon-bar"></span>
-                    <span className="icon-bar"></span>
-                    <span className="icon-bar"></span>
-                  </button>
-                  <div className="logo">
-                    <Link className="navbar-brand js-scroll-trigger logo-header" href="/" aria-label="SUPER Chris Pies and Pastries home">
-                      <span className="logo-text">
-                        <span>SUPER</span> Chris
-                        <small>Pies and Pastries</small>
-                      </span>
-                    </Link>
-                  </div>
-                </div>
-                <div id="navbar" className={`navbar-collapse collapse${open ? " in show" : ""}`}>
-                  <ul className="nav navbar-nav navbar-right">
-                    {navItems.map((item) => {
-                      const active = pathname === item.href;
-                      return (
-                        <li key={item.href} className={active ? "active" : undefined}>
-                          <Link href={item.href} onClick={() => setOpen(false)}>
-                            <i className={`fa ${item.icon}`} aria-hidden="true"></i>
-                            <span>{t(item.key)}</span>
-                          </Link>
-                        </li>
-                      );
-                    })}
-                    <li>
-                      <Link href="/cart" className="header-cart-link" onClick={() => setOpen(false)} aria-label={`Cart, ${count} items`}>
-                        <i className="fa fa-shopping-basket" aria-hidden="true"></i><span>Cart</span><b>{count}</b>
-                      </Link>
-                    </li>
-                    <li>
-                      <div className="lang-switch" aria-label="Language switcher">
-                        <button
-                          type="button"
-                          className={locale === "en" ? "active" : ""}
-                          onClick={() => setLocale("en")}
-                          aria-pressed={locale === "en"}
-                        >
-                          EN
-                        </button>
-                        <button
-                          type="button"
-                          className={locale === "sw" ? "active" : ""}
-                          onClick={() => setLocale("sw")}
-                          aria-pressed={locale === "sw"}
-                        >
-                          SW
-                        </button>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </nav>
-            </div>
-          </div>
+    <header className="site-nav-header">
+      <nav className="site-nav" aria-label="Main navigation">
+        <div className="site-nav-bar">
+          <Link className="site-nav-logo" href="/" onClick={() => setOpen(false)} aria-label="SUPER Chris Pies and Pastries home">
+            <span className="logo-text"><span>SUPER</span> Chris<small>Pies and Pastries</small></span>
+          </Link>
+          <button type="button" className="site-nav-toggle" aria-expanded={open} aria-controls="site-navigation" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
+            <span aria-hidden="true" className="site-nav-bars"><span /><span /><span /></span>
+            <span>Menu</span>
+          </button>
         </div>
-      </header>
-    </div>
+        <div id="site-navigation" className={`site-nav-links${open ? " is-open" : ""}`}>
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)}>
+                  <i className={`fa ${item.icon}`} aria-hidden="true" /> {t(item.key)}
+                </Link>
+              </li>
+            ))}
+            <li><Link href="/cart" onClick={() => setOpen(false)} aria-label={`Cart, ${count} items`}><i className="fa fa-shopping-basket" aria-hidden="true" /> Cart <span className="site-nav-count">{count}</span></Link></li>
+            <li className="site-nav-languages" aria-label="Language switcher">
+              <button type="button" className={locale === "en" ? "active" : ""} onClick={() => setLocale("en")} aria-pressed={locale === "en"}>EN</button>
+              <button type="button" className={locale === "sw" ? "active" : ""} onClick={() => setLocale("sw")} aria-pressed={locale === "sw"}>SW</button>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
   );
 }
