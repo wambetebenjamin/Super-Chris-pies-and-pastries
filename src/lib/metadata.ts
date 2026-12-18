@@ -16,10 +16,10 @@ export function pageMetadata(title: string, description: string, path: string): 
       type: "website",
       images: [
         {
-          url: "/images/products/pizza-selection.jpg",
+          url: "/images/homepage-share.jpg",
           width: 1200,
-          height: 800,
-          alt: "Fresh pies and pastries from SUPER Chris Pies and Pastries in Nairobi",
+          height: 630,
+          alt: "SUPER Chris Pies and Pastries homepage, featuring a freshly baked pie",
         },
       ],
     },
@@ -27,7 +27,7 @@ export function pageMetadata(title: string, description: string, path: string): 
       card: "summary_large_image",
       title: `${title} | ${siteConfig.name}`,
       description,
-      images: ["/images/products/pizza-selection.jpg"],
+      images: ["/images/homepage-share.jpg"],
     },
   };
 }
